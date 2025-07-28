@@ -3,6 +3,9 @@ import { body, validationResult } from 'express-validator';
 import User from '../models/User.js';
 import { protect } from '../middleware/auth.js';
 import { asyncHandler } from '../middleware/errorHandler.js';
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
 
 const router = express.Router();
 
@@ -155,4 +158,5 @@ router.get('/profile', protect, asyncHandler(async (req, res) => {
   });
 }));
 
-export default router; 
+export default router;
+
